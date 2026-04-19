@@ -1,0 +1,30 @@
+task_id: CC002
+name: GraphRegressionZincSolubility
+domain: computational_chemistry
+description: >
+  Predict the constrained solubility of molecules from the ZINC dataset.  Train a
+  regression model on a labelled training set and produce a CSV of predicted
+  solubility values for the test set.  The submission file must contain
+  columns `smiles` and `pred_solubility`.
+data:
+  source: local
+  files:
+    train: data/zinc_train.csv
+    test: data/zinc_test.csv
+  format: csv
+metric:
+  type: mean_absolute_error
+  threshold: 0.35
+baseline:
+  reference: AIRS-Bench
+  score:
+    mae: 0.30
+evaluation:
+  script: evaluate.py
+  submission_format: submission.csv
+notes: |
+  The dataset used in AIRS‑Bench contains tens of thousands of molecules.  For
+  this benchmark we recommend a reduced subset (~5k) to allow rapid
+  experimentation.  You may compute graph‑based representations using
+  RDKit or a geometric deep learning library.  The baseline uses 1024‑bit
+  Morgan fingerprints and an MLP.

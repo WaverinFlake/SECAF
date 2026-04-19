@@ -1,0 +1,32 @@
+task_id: CC001
+name: ClinTox_Toxicity_Prediction
+domain: computational_chemistry
+description: >
+  Train a binary multitask classifier on the ClinTox dataset to predict two endpoints:
+  whether a molecule is approved by the FDA and whether it is toxic in clinical trials.
+  Produce a CSV file named `submission.csv` containing SMILES and predicted probabilities
+  (`prob_fda_approved` and `prob_ct_tox`) for the test set.
+data:
+  source: local
+  files:
+    train: data/clintox_train.csv
+    test: data/clintox_test.csv
+  format: csv
+metric:
+  type: roc_auc
+  thresholds:
+    fda_approved: 0.77
+    ct_tox: 0.77
+baseline:
+  reference: ScienceAgentBench
+  score:
+    fda_approved: 0.77
+    ct_tox: 0.77
+evaluation:
+  script: evaluate.py
+  submission_format: submission.csv
+notes: |
+  Use RDKit to compute Morgan fingerprints (radius=2, 1024 bits) as features.  The baseline
+  logistic regression model is provided for convenience, but other featurisation and
+  modelling approaches may be used.  Submissions must contain SMILES in the same order
+  as the test set.
